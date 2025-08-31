@@ -17,10 +17,10 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Publish app
-        run: dotnet publish -c Release -o build
+        run: dotnet publish CampusAds/CampusAds.csproj -c Release -o release
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/wwwroot
+          publish_dir: ./release/wwwroot
